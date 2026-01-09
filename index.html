@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Promo Diskon 50% - Toko Online</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+        .header { background: linear-gradient(135deg, #ff6b6b, #feca57); padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: white; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8f9fa" width="1200" height="600"/><circle fill="%23ff6b6b" cx="200" cy="200" r="100"/><circle fill="%23feca57" cx="800" cy="250" r="120"/><circle fill="%2348dbfb" cx="1000" cy="400" r="80"/></svg>'); background-size: cover; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; margin-top: 70px; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .promo-badge { background: #ff4757; color: white; padding: 0.5rem 1.5rem; border-radius: 50px; font-size: 1.2rem; font-weight: bold; margin-bottom: 2rem; }
+        .cta-button { background: #00b894; color: white; padding: 1rem 2rem; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; text-decoration: none; transition: transform 0.3s; }
+        .cta-button:hover { transform: scale(1.1); }
+        .products { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; }
+        .products h2 { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: #2d3436; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-image { height: 250px; background: linear-gradient(45deg, #74b9ff, #0984e3); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; }
+        .product-info { padding: 1.5rem; }
+        .product-title { font-size: 1.5rem; margin-bottom: 0.5rem; color: #2d3436; }
+        .price { font-size: 1.8rem; font-weight: bold; color: #00b894; margin-bottom: 1rem; }
+        .old-price { text-decoration: line-through; color: #636e72; margin-left: 0.5rem; }
+        .buy-btn { width: 100%; background: #e17055; color: white; border: none; padding: 1rem; border-radius: 10px; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; }
+        .buy-btn:hover { background: #d63031; }
+        .cart { position: fixed; right: 2rem; bottom: 2rem; background: #00b894; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.3); transition: all 0.3s; z-index: 1000; }
+        .cart:hover { transform: scale(1.1); }
+        .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; }
+        .modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; }
+        .close { float: right; font-size: 2rem; cursor: pointer; color: #999; }
+        .cart-item { display: flex; gap: 1rem; margin-bottom: 1rem; padding: 1rem; border-bottom: 1px solid #eee; }
+        .cart-total { font-size: 1.5rem; font-weight: bold; margin: 1.5rem 0; }
+        .checkout-btn { width: 100%; background: #00b894; color: white; border: none; padding: 1rem; border-radius: 10px; font-size: 1.2rem; cursor: pointer; }
+        .footer { background: #2d3436; color: white; text-align: center; padding: 3rem 2rem; margin-top: 4rem; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5rem; } .nav-links { display: none; } .product-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <div class="logo">🛒 SUPER SHOP</div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#promo">Promo</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="promo-badge">🔥 DISKON 50% TERBATAS!</div>
+        <h1>BELANJA SEKARANG<br>HARI INI SAJA!</h1>
+        <p>Stok terbatas - Jangan sampai kehabisan!</p>
+        <a href="#products" class="cta-button">🛒 LIHAT PRODUK</a>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Produk Promo Terbaik</h2>
+        <div class="product-grid">
+            <div class="product-card" data-price="50000" data-name="Sepatu Sport Premium">
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <h3 class="product-title">Sepatu Sport Premium</h3>
+                    <div class="price">Rp 50.000 <span class="old-price">Rp 100.000</span></div>
+                    <button class="buy-btn" onclick="addToCart('Sepatu Sport Premium', 50000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+            <div class="product-card" data-price="75000" data-name="Tas Laptop Anti Air">
+                <div class="product-image">🎒</div>
+                <div class="product-info">
+                    <h3 class="product-title">Tas Laptop Anti Air</h3>
+                    <div class="price">Rp 75.000 <span class="old-price">Rp 150.000</span></div>
+                    <button class="buy-btn" onclick="addToCart('Tas Laptop Anti Air', 75000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+            <div class="product-card" data-price="25000" data-name="Kaos Keren Limited">
+                <div class="product-image">👕</div>
+                <div class="product-info">
+                    <h3 class="product-title">Kaos Keren Limited</h3>
+                    <div class="price">Rp 25.000 <span class="old-price">Rp 50.000</span></div>
+                    <button class="buy-btn" onclick="addToCart('Kaos Keren Limited', 25000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+            <div class="product-card" data-price="120000" data-name="Smartwatch Pro">
+                <div class="product-image">⌚</div>
+                <div class="product-info">
+                    <h3 class="product-title">Smartwatch Pro</h3>
+                    <div class="price">Rp 120.000 <span class="old-price">Rp 250.000</span></div>
+                    <button class="buy-btn" onclick="addToCart('Smartwatch Pro', 120000)">🛒 Beli Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart" onclick="toggleCart()" id="cartIcon">🛒<span id="cartCount">0</span></div>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">Total: Rp <span id="cartTotal">0</span></div>
+            <button class="checkout-btn" onclick="checkout()">💳 BAYAR SEKARANG</button>
+            <p style="text-align: center; margin-top: 1rem; color: #666;">* Demo checkout - Hubungi WA: 0812-3456-7890</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Super Shop. Promo berlaku sampai stok habis. <br>Hubungi kami via WA: <a href="https://wa.me/6281234567890" style="color: #00b894;">0812-3456-7890</a></p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(name, price) {
+            cart.push({ name, price, qty: 1 });
+            cartCount++;
+            updateCartDisplay();
+            alert(`${name} ditambahkan ke keranjang!`);
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cartCount').textContent = cartCount;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+            if (modal.style.display === 'block') displayCartItems();
+        }
+
+        function displayCartItems() {
+            const container = document.getElementById('cartItems');
+            let total = 0;
+            container.innerHTML = cart.map((item, index) => {
+                total += item.price * item.qty;
+                return `
+                    <div class="cart-item">
+                        <strong>${item.name}</strong> 
+                        <span style="margin-left: auto;">Rp ${item.price.toLocaleString()} x ${item.qty}</span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cartTotal').textContent = total.toLocaleString();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong!');
+                return;
+            }
+            alert(`Terima kasih! Total pembelian Rp ${document.getElementById('cartTotal').textContent}. Hubungi WA untuk konfirmasi pembayaran.`);
+            cart = [];
+            cartCount = 0;
+            updateCartDisplay();
+            toggleCart();
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) toggleCart();
+        }
+    </script>
+</body>
+</html>
